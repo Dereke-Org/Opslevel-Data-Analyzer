@@ -1,0 +1,22 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        args: ['--fix=lf']
+      
+  # Check for mixed tabs and spaces (but allow tabs)
+  - repo: local
+    hooks:
+      - id: check-tabs
+        name: Check for tab indentation
+        entry: python -c "import sys; import re; files = sys.argv[1:]; exit(1) if any(re.search(r'^[ ]+[^\s]', line) for f in files if not f.endswith('.yaml') and not f.endswith('.yml') for line in open(f, 'r', encoding='utf-8', errors='ignore').readlines()) else exit(0)"
+        language: system
+        files: \.(py|js|ts|jsx|tsx|json|sh)$
+        exclude: ^(\.yaml|\.yml)$

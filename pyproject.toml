@@ -1,0 +1,15 @@
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+# Note: Black does not support tabs, it enforces spaces.
+# For tab indentation in Python, use autopep8 or yapf instead.
+
+[tool.autopep8]
+max_line_length = 100
+indent-size = 1
+# autopep8 with --indent-size=1 and manual tab conversion
+
+[tool.isort]
+profile = "black"
+line_length = 100
+indent = "\t"

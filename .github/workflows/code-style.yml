@@ -1,0 +1,41 @@
+name: Code Style Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  check-indentation:
+    runs-on: ubuntu-latest
+    name: Check Tab Indentation
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Check for space indentation in source files
+        run: |
+          # Check Python files
+          if find . -name "*.py" -type f -exec grep -l "^    " {} \; | grep -v ".git" | grep .; then
+            echo "Error: Found Python files with space indentation (4 spaces)"
+            exit 1
+          fi
+          
+          # Check JavaScript/TypeScript files
+          if find . -name "*.js" -o -name "*.ts" -type f -exec grep -l "^  " {} \; | grep -v ".git" | grep .; then
+            echo "Error: Found JS/TS files with space indentation"
+            exit 1
+          fi
+          
+          echo "All source files use proper tab indentation"
+
+      - name: Check for mixed indentation
+        run: |
+          # Check for lines that start with tabs followed by spaces (might indicate mixed indentation)
+          if find . \( -name "*.py" -o -name "*.js" -o -name "*.ts" \) -type f -exec grep -l $'^[\t]* ' {} \; | grep -v ".git" | grep .; then
+            echo "Warning: Found files with potential mixed indentation"
+            # Note: This is just a warning, not an error, as spaces after tabs can be valid for alignment
+          fi
+          
+          echo "Indentation check complete"
